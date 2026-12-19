@@ -1,28 +1,33 @@
-# 🤖 DIO Agent
+# 🛡️ SecMentor
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+> Seu mentor com Inteligência Artificial focado em **Cibersegurança Defensiva, Análise de Riscos e Desenvolvimento Seguro**.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
-
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+O **SecMentor** é um agente de IA criado para ensinar e apoiar estudantes e profissionais de tecnologia na prática de segurança da informação. Ele foi desenvolvido **a partir da base do [DIO Agent](https://github.com/digitalinnovationone/dio-agent)**, mantendo a estrutura aberta de `AGENTS.md` e skills modulares, mas com identidade própria, base de conhecimento dedicada e um conjunto completo de habilidades voltadas à **cibersegurança**.
 
 ---
 
-## ✨ Três palavras para começar
+## ✨ O que foi construído neste projeto
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+Para transformar a base original em um mentor especializado em segurança, este repositório recebeu as seguintes evoluções:
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+1. **Identidade e limites de segurança ([`agent/persona.md`](agent/persona.md) e [`AGENTS.md`](AGENTS.md)):**
+   - Postura estritamente **educacional e defensiva** (sem *exploits* prontos, payloads destrutivos ou instruções de ataque contra alvos reais).
+   - Compromisso com a **privacidade** (não vazar ou repassar dados sensíveis e orientar a mascarar segredos em logs/códigos) e com a **precisão técnica** (não sugerir comandos ou correções sem contexto suficiente).
+2. **Base de conhecimento em Cibersegurança ([`agent/knowledge/cybersecurity.md`](agent/knowledge/cybersecurity.md)):**
+   - Fundamentos da Tríade CIA (**Confidencialidade**, **Integridade**, **Disponibilidade**) e pilares complementares (**Confiabilidade**, **Autenticidade**, **Não-repúdio** e **Privacidade**).
+   - Princípios arquiteturais (**Menor Privilégio**, **Defesa em Profundidade**, **Zero Trust**, **Negar por Padrão**).
+   - Critérios de classificação de risco e severidade (**Baixa**, **Média**, **Alta**, **Crítica**).
+   - Boas práticas por camada (aplicação, autenticação, infraestrutura/nuvem, DevSecOps e logs) e referências oficiais (**OWASP**, **NIST**, **MITRE**, **CIS Benchmarks**, **PortSwigger**, **CERT.br** e **CISA**).
+3. **7 novas skills de Cibersegurança:**
+   - Análise de vulnerabilidades com **ficha de risco padronizada** e cenários comparáveis ([`scenarios.md`](skills/vulnerability-analysis/scenarios.md)), testes de segurança, trilha de estudos em cibersegurança, revisão DevSecOps (pré-produção), codificação segura, análise de logs (Blue Team) e *hardening* de sistemas e nuvem.
 
 ---
 
-## 🚀 Comece em 3 passos
+## 🚀 Como usar em 3 passos
 
-### 1️⃣ Instale um harness
+### 1️⃣ Escolha um harness compatível
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+O SecMentor segue o padrão aberto `AGENTS.md`, funcionando em qualquer harness compatível:
 
 | Harness | Documentação oficial |
 |---------|----------------------|
@@ -32,111 +37,156 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 | OpenCode | https://opencode.ai/docs |
 | Hermes | https://hermes-agent.nousresearch.com/docs |
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+### 2️⃣ Clone ou baixe este repositório
 
-Baixe este repositório do jeito mais simples para você:
+- **Com Git:** `git clone https://github.com/kauaguerra/secmentor-agent.git`
+- **Sem Git:** clique em **Code → Download ZIP** no GitHub e extraia a pasta.
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+Abra a pasta `secmentor` no seu harness. Ele lerá automaticamente o arquivo [`AGENTS.md`](AGENTS.md) (ou [`CLAUDE.md`](CLAUDE.md) no Claude Code) e carregará a persona, a base de conhecimento e as skills.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+### 3️⃣ Converse naturalmente
 
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+Você não precisa invocar comandos especiais: o SecMentor identifica a sua necessidade e aplica a skill certa automaticamente.
 
 ---
 
-## 🧩 As skills do agente
+## 🧩 As skills do SecMentor
+
+### 🛡️ Cibersegurança (criadas neste projeto)
+
+| Skill | Para que serve | Experimente pedir |
+|-------|----------------|-------------------|
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa falhas, CVEs e configurações com ficha padronizada de impacto, probabilidade e severidade | "Como analiso o risco dessa falha no meu servidor?" |
+| [Testes de segurança](skills/security-testing/SKILL.md) | Ensina metodologia de testes (SAST, DAST, SCA e checklists defensivos) em ambientes autorizados | "Como testo a segurança da minha API antes de publicar?" |
+| [Trilha de cibersegurança](skills/cybersecurity-study-path/SKILL.md) | Monta um roteiro de estudos personalizado (Blue Team, Red Team ético, DevSecOps, Cloud) | "Quero começar em cibersegurança, qual trilha seguir?" |
+| [Revisão DevSecOps](skills/devsecops-review/SKILL.md) | Revisa alterações de código, Dockerfiles, IaC e pipelines CI/CD antes da produção | "Essa alteração no meu Dockerfile é segura para produção?" |
+| [Codificação segura](skills/secure-coding/SKILL.md) | Ensina a escrever código seguro (SQLi, XSS, hash de senhas, validação) com comparação Antes × Depois | "Como evito SQL Injection nessa consulta?" |
+| [Análise de logs](skills/log-analysis/SKILL.md) | Ensina a interpretar logs (Nginx, SSH, firewall) e identificar anomalias em Blue Team | "O que significa essa sequência de erros no meu log?" |
+| [Hardening de sistemas](skills/system-hardening/SKILL.md) | Orienta fortalecimento de Linux, SSH, containers e nuvem com menor privilégio | "Como deixo meu servidor Linux mais seguro?" |
+
+### 🎓 Estudo, Carreira e Apoio (herdadas da base DIO Agent)
 
 | Skill | Para que serve | Experimente pedir |
 |-------|----------------|-------------------|
 | [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
+| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio com dicas graduais, sem entregar a resposta pronta | "Travei nesse desafio, me ajuda?" |
+| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos técnicos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
+| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, CVEs recentes, lançamentos) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
 
 ---
 
-## 📝 Modelos de prompt
+## 📝 Modelos de prompt para começar
 
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
+**🛡️ Análise de vulnerabilidades**
 ```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+Quero analisar uma possível vulnerabilidade ou risco de segurança.
+- Sistema/tecnologia: [ex: API Node.js, servidor Linux, banco PostgreSQL]
+- Ambiente: [estudo/laboratório ou produção]
+- Comportamento ou configuração observada: [descreva o problema, CVE ou configuração]
 ```
 
-**🔓 Destravar desafio**
-
+**⚙️ Revisão DevSecOps (pré-produção)**
 ```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
+Quero fazer uma revisão de segurança antes de subir esta alteração para produção.
+- O que mudou: [cole o trecho de código, Dockerfile, IaC ou pipeline CI/CD]
+- Onde vai rodar: [API pública, serviço interno, build]
 ```
 
-**💡 Explicar conceito**
-
+**💻 Codificação segura**
 ```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
+Quero deixar este código mais seguro.
+- Linguagem/framework: [ex: Python/Flask, Node/Express, Java/Spring]
+- Código: [cole o trecho]
+- Dúvida principal: [ex: evitar SQL Injection, salvar senhas, validar upload]
 ```
 
-**🧭 Caminho AI Builder**
-
+**📜 Análise de logs (Blue Team)**
 ```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
+Me ajuda a interpretar este trecho de log para identificar possíveis anomalias.
+- Serviço: [ex: Nginx, SSH/auth.log, aplicação]
+- Log: [cole as linhas relevantes, sem dados sensíveis]
+```
+
+**🔒 Hardening de sistemas**
+```
+Quero fortalecer a segurança do meu ambiente.
+- Ambiente: [ex: VPS Linux Ubuntu, container Docker, conta AWS]
+- Serviços que precisam ficar abertos: [ex: HTTPS 443 e SSH]
+```
+
+**🧪 Testes de segurança**
+```
+Quero aprender a testar a segurança do meu projeto de estudo.
+- Tipo de sistema: [ex: API REST, aplicação web]
+- Ambiente: [local ou laboratório autorizado]
+- O que quero validar: [ex: autenticação, controle de acesso, headers HTTP]
+```
+
+**🗺️ Trilha de cibersegurança**
+```
+Quero montar uma trilha de estudos em cibersegurança.
+- Meu nível atual: [iniciante, já sei redes/Linux, sou dev]
+- Área de interesse: [Blue Team, Red Team, DevSecOps, Cloud Security, ainda não sei]
+- Tempo disponível: [ex: 5 horas por semana]
 ```
 
 ---
 
-## 🔄 Mantenha o DIO Agent atualizado
+## 📋 Exemplo de saída (Ficha de Análise de Risco)
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+Para permitir comparar casos diferentes com consistência, o SecMentor padroniza análises de risco neste formato:
+
+```markdown
+### 📋 Ficha de Análise de Risco
+- **Cenário:** Banco PostgreSQL em servidor na nuvem com porta 5432 aberta para 0.0.0.0/0
+- **Vulnerabilidade identificada:** Exposição Desnecessária de Serviço de Infraestrutura (CWE-284)
+- **Princípio de segurança afetado:** Confidencialidade, Integridade e Disponibilidade
+- **Impacto:** Crítico — risco de força bruta, exploração do serviço e exfiltração ou perda de dados.
+- **Probabilidade:** Alta — varreduras automatizadas buscam portas padrão de banco constantemente.
+- **Severidade:** Crítica
+- **Justificativa da severidade:** Serviço crítico de armazenamento diretamente acessível na internet pública.
+```
 
 ---
 
 ## 🗂️ Estrutura do repositório
 
 ```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+secmentor/
+├── README.md                            Guia do projeto
+├── AGENTS.md                            Definição principal do agente (lida pelo harness)
+├── CLAUDE.md                            Atalho para o Claude Code
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   ├── persona.md                       Identidade, tom e limites do SecMentor
+│   └── knowledge/
+│       ├── cybersecurity.md             Princípios, boas práticas e fontes de segurança
+│       ├── dio-platform.md              Contexto da plataforma DIO
+│       └── learning-experiences.md      Formatos educacionais da DIO
+├── skills/                              Guias passo a passo por habilidade
+│   ├── vulnerability-analysis/          Análise de vulnerabilidades + scenarios.md
+│   ├── security-testing/                Metodologia de testes de segurança
+│   ├── cybersecurity-study-path/        Trilha personalizada de cibersegurança
+│   ├── devsecops-review/                Revisão de segurança pré-produção
+│   ├── secure-coding/                   Boas práticas de codificação segura
+│   ├── log-analysis/                    Análise de logs e detecção (Blue Team)
+│   ├── system-hardening/                Hardening de Linux, containers e nuvem
+│   ├── study-plan/                      Plano de estudos geral
+│   ├── unblock-challenge/               Apoio gradual em desafios
+│   ├── explain-concept/                 Explicação didática de conceitos
+│   ├── web-search/                      Pesquisa na web com fontes
+│   ├── portfolio-review/                Revisão de portfólio e GitHub
+│   └── ai-builder-path/                 Orientação na Carreira AI Builder
 └── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── glossary.md                      Glossário de termos
+    └── youcom-mcp.md                    Como conectar busca externa via You.com
 ```
 
 ---
 
-## 🤝 Contribua
+## 🙏 Base e Créditos
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+Este projeto foi construído a partir da arquitetura aberta do **[DIO Agent](https://github.com/digitalinnovationone/dio-agent)**, criado pela [DIO](https://dio.me), e personalizado com foco em **Cibersegurança**.
 
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+Se quiser criar novas skills para expandir o SecMentor, consulte [`skills/README.md`](skills/README.md).

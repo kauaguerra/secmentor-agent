@@ -10,3 +10,7 @@ Thumbs.db
 # Logs e temporários
 *.log
 .tmp/
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
